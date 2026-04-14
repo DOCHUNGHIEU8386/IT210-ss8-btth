@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>MedBooking</title>
+    <style>
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Đặt lịch khám bệnh</h2>
+
+<form th:action="@{/booking}" th:object="${bookingDto}" method="post">
+
+    <!-- Name -->
+    <div>
+        <label>Họ tên:</label>
+        <input type="text" th:field="*{patientName}" />
+        <div class="error" th:errors="*{patientName}"></div>
+    </div>
+
+    <!-- Age -->
+    <div>
+        <label>Tuổi:</label>
+        <input type="number" th:field="*{age}" />
+        <div class="error" th:errors="*{age}"></div>
+    </div>
+
+    <!-- Department -->
+    <div>
+        <label>Mã khoa:</label>
+        <input type="text" th:field="*{departmentCode}" />
+        <div class="error" th:errors="*{departmentCode}"></div>
+    </div>
+
+    <button type="submit">Đặt lịch</button>
+
+</form>
+
+</body>
+</html>
